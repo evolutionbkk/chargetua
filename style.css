@@ -43,7 +43,9 @@ dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}dt{col
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}.checks label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.checks input{width:20px;height:20px;flex:none;accent-color:var(--green)}
 .leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px}
 .pin{display:grid;place-items:center;border-radius:50% 50% 50% 4px;border:2px solid #fff;background:var(--c);color:#fff;font-size:11px;font-weight:700;box-shadow:0 1px 4px #0006}
-.far .pin{font-size:0;border-width:1.5px;border-radius:50%;scale:.5}.pin.sel{scale:1.35!important;font-size:11px;background:var(--yellow);color:var(--ink);border-color:var(--ink);z-index:1000!important}
+/* ห้ามใช้ scale/transform กับ .pin: Leaflet วางตำแหน่งหมุดด้วย transform ถ้าย่อขยายตรงนี้หมุดจะเลื่อนผิดที่ จึงเปลี่ยนขนาดจริงแทน */
+.far .pin{font-size:0;border-width:1.5px;border-radius:50%;width:15px!important;height:15px!important;margin:-7.5px 0 0 -7.5px!important}
+.pin.sel{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important;font-size:13px;background:var(--yellow);color:var(--ink);border-color:var(--ink);z-index:1000!important}
 .me{border-radius:50%;background:#1769e0;border:3px solid #fff;box-shadow:0 0 0 6px #1769e044}
 /* สาธิตชาร์จ: สีทูโทนแบบแท็กซี่ เขียวไล่ขึ้นทับเหลืองตามความคืบหน้า */
 #demo{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}

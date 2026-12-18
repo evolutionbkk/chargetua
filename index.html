@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#00573f">
+<title>ชาร์จทั่ว | รวมที่ชาร์จ EV ทุกค่าย</title>
+<meta name="description" content="หาที่ชาร์จ EV ทั่วไทยจากทุกค่ายในที่เดียว พร้อมพาไปเปิดแอปที่ถูกต้อง">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300573f'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="map" aria-label="แผนที่สถานีชาร์จ"></main>
+<header id="top">
+  <form id="search" role="search">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 7 18h8l-2 11 12-16h-8z"/></svg>
+    <input id="q" type="search" placeholder="ค้นจังหวัด ค่าย หรือชื่อสถานี" aria-label="ค้นหาสถานี" autocomplete="off">
+  </form>
+  <div id="filters">
+    <select id="f-op" aria-label="ค่าย"></select>
+    <select id="f-socket" aria-label="หัวชาร์จ"><option value="">ทุกหัวชาร์จ</option><option>CCS2</option><option>Type 2</option><option>CHAdeMO</option></select>
+    <select id="f-kw" aria-label="กำลังไฟ"><option value="">ทุกกำลังไฟ</option><option value="22">22 kW ขึ้นไป</option><option value="50">50 kW ขึ้นไป</option><option value="120">120 kW ขึ้นไป</option></select>
+  </div>
+</header>
+<button id="locate" type="button" aria-label="ไปยังตำแหน่งของฉัน"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<section id="sheet" aria-live="polite"><button id="grip" type="button" aria-expanded="true" aria-label="ย่อหรือขยายรายการ"></button><div id="view"></div></section>
+<nav id="tabs" aria-label="เมนูหลัก"><a href="#">แผนที่</a><a href="#apps">แอปทุกค่าย</a><a href="#car">รถของฉัน</a></nav>
+<div id="demo" role="dialog" aria-modal="true" aria-label="สาธิตการชาร์จ" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="operators.js"></script><script src="stations.js"></script><script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	header {
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Content-Type-Options nosniff
+		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+		-Server
+	}
+	header /*.js Cache-Control "public, max-age=3600"
+	file_server
+}

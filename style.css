@@ -1,0 +1,62 @@
+:root{--green:#00573f;--yellow:#ffc928;--ink:#12241d;--soft:#52645c;--line:#d5dfda;--wash:#edf3f0;--bg:#fff;--warn:#7a4b00;--tabs:56px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:400 16px/1.55 Anuphan,"Noto Sans Thai",Thonburi,sans-serif;color:var(--ink);background:var(--wash)}
+button,input,select{font:inherit;color:inherit}h1,h2,h3,p{margin:0;text-wrap:pretty}a{color:var(--green)}
+:focus-visible{outline:3px solid #1769e0;outline-offset:2px}
+#map{position:fixed;inset:0 0 calc(46dvh + var(--tabs) + var(--safe) - 18px);z-index:0;background:#dfe8e3;font:inherit}
+body.small #map{bottom:calc(88px + var(--tabs) + var(--safe) - 18px)}.leaflet-bottom{bottom:18px}
+#map .fallback{padding:140px 24px 0;text-align:center}
+#top{position:fixed;z-index:20;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px}
+#search{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:0 12px;box-shadow:0 2px 10px #12241d33}
+#search svg{width:24px;flex:none;fill:var(--green)}
+#q{flex:1;min-width:0;height:48px;border:0;background:none;outline:0}#search:focus-within{outline:3px solid #1769e0}
+#filters{display:flex;gap:8px;margin-top:8px}
+#filters select{flex:1;min-width:0;height:44px;padding:0 8px;border:0;border-radius:10px;background:var(--bg);box-shadow:0 1px 5px #12241d33;font-size:14px;font-weight:500;text-overflow:ellipsis}
+#filters select.on{background:var(--green);color:#fff}
+#locate{position:fixed;z-index:15;right:12px;bottom:calc(46dvh + var(--tabs) + var(--safe) + 12px);width:48px;height:48px;border:0;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px #12241d44;display:grid;place-items:center;cursor:pointer}
+#locate svg{width:24px;fill:none;stroke:var(--green);stroke-width:2}#locate.on svg circle{fill:var(--green)}
+#sheet{position:fixed;z-index:30;left:0;right:0;bottom:calc(var(--tabs) + var(--safe));height:46dvh;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -3px 16px #12241d2b;display:flex;flex-direction:column;transition:height .2s}
+body.full #sheet{height:calc(100dvh - var(--tabs) - var(--safe));border-radius:0}body.full #top,body.full #locate,body.full #grip{display:none}
+body.small:not(.full) #sheet{height:88px}body.small #locate{bottom:calc(88px + var(--tabs) + var(--safe) + 12px)}
+#grip{height:28px;flex:none;border:0;background:none;cursor:pointer}#grip::before{content:"";display:block;width:40px;height:4px;margin:auto;border-radius:2px;background:#aebdb5}
+#view{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px}body.full #view{padding-top:20px}
+#tabs{position:fixed;z-index:40;inset:auto 0 0;height:calc(var(--tabs) + var(--safe));padding-bottom:var(--safe);display:flex;background:var(--green)}
+#tabs a{flex:1;display:grid;place-items:center;color:#d8ebe3;text-decoration:none;font-weight:500;font-size:15px;outline-offset:-4px}
+#tabs a[aria-current]{color:var(--ink);background:var(--yellow);font-weight:600}
+h1{font-size:24px;line-height:1.35;font-weight:700}h2{font-size:18px;line-height:1.4;font-weight:600}
+.sub{color:var(--soft);font-size:14px}.rows{list-style:none;margin:8px 0 0;padding:0}
+.rows li+li{border-top:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;width:100%;min-height:68px;padding:10px 0;text-decoration:none;color:inherit}
+.row>span:nth-child(2){flex:1;min-width:0}.row b{display:block;font-weight:600;overflow-wrap:anywhere}.row .km{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.mark{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:var(--c,#5c6b64)}
+.tag{font-size:13px;font-weight:600;color:var(--green)}.tag.no{color:#a3231a}
+.note{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--wash);font-size:14px}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 16px;margin-top:10px;border:2px solid var(--green);border-radius:12px;background:var(--bg);color:var(--green);font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--green);color:#fff}.btn:hover{filter:brightness(.95)}
+.head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}.head>div{flex:1;min-width:0}
+.close{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;display:grid;place-items:center;font-size:26px;line-height:1;text-decoration:none;color:var(--soft)}
+dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}dt{color:var(--soft)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}dd.q{color:var(--soft);font-weight:400}
+.field{display:block;margin-top:20px}.field>span,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}fieldset{border:0;margin:22px 0 0;padding:0}
+.field input{width:100%;height:48px;padding:0 12px;border:1px solid #8fa39a;border-radius:10px;background:var(--bg)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}.checks label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.checks input{width:20px;height:20px;flex:none;accent-color:var(--green)}
+.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px}
+.pin{display:grid;place-items:center;border-radius:50% 50% 50% 4px;border:2px solid #fff;background:var(--c);color:#fff;font-size:11px;font-weight:700;box-shadow:0 1px 4px #0006}
+.far .pin{font-size:0;border-width:1.5px;border-radius:50%;scale:.5}.pin.sel{scale:1.35!important;font-size:11px;background:var(--yellow);color:var(--ink);border-color:var(--ink);z-index:1000!important}
+.me{border-radius:50%;background:#1769e0;border:3px solid #fff;box-shadow:0 0 0 6px #1769e044}
+/* สาธิตชาร์จ: สีทูโทนแบบแท็กซี่ เขียวไล่ขึ้นทับเหลืองตามความคืบหน้า */
+#demo{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}
+.sim{flex:none;position:sticky;top:0;z-index:3;background:var(--ink);color:#fff;padding:10px 16px;text-align:center;font-weight:600;font-size:14px}
+.demo-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;width:100%;max-width:480px;margin:auto;padding:20px 20px calc(24px + var(--safe))}.demo-in .push{margin-top:auto;padding-top:20px}
+.opts{display:flex;gap:8px}.opts label{flex:1;cursor:pointer}.opts input{position:absolute;opacity:0}.opts span{display:grid;place-items:center;min-height:56px;border:2px solid var(--line);border-radius:12px;font-weight:600}.opts input:checked+span{border-color:var(--green);background:var(--green);color:#fff}.opts input:focus-visible+span{outline:3px solid #1769e0;outline-offset:2px}
+#demo.charging{background:var(--yellow)}#fill{position:fixed;inset:auto 0 0;height:100%;transform:scaleY(0);transform-origin:bottom;background:#3fae7f;transition:transform .25s linear;z-index:1}
+.big{font-size:clamp(72px,24vw,120px);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}.big small{font-size:26px;margin-left:6px}
+.stats{display:flex;gap:28px;margin-top:12px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.stats small{display:block;font-size:14px;font-weight:500}
+#demo.charging .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(min-width:800px){
+ #map,body.small #map{inset:0 0 0 400px}.leaflet-bottom{bottom:0}#sheet,body.small:not(.full) #sheet,body.full #sheet{width:400px;right:auto;top:176px;bottom:0;height:auto;border-radius:0;box-shadow:none}
+ #tabs{inset:0 auto auto 0;width:400px;height:56px;padding:0}#top,body.full #top{display:block;top:68px;left:12px;right:auto;width:376px}
+ #search,#filters select{box-shadow:none;border:1px solid #8fa39a}body::before{content:"";position:fixed;inset:0 auto 0 0;width:400px;background:var(--bg);z-index:10;box-shadow:1px 0 8px #12241d22}
+ #grip{display:none}body.full #top{display:none}body.full #sheet{top:56px}#view{padding-top:8px}#locate,body.small #locate,body.full #locate{display:grid;bottom:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

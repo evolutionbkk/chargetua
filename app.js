@@ -1,6 +1,7 @@
 (() => {
 const $ = s => document.querySelector(s), { esc } = EV, body = document.body;
 const OP = Object.fromEntries(OPERATORS.map(o => [o.id, o])), opName = id => OP[id]?.name;
+const ALIAS = window.OP_ALIAS || {}, NET = window.OP_NETWORK || {}, opSearch = id => id ? [opName(id), ALIAS[id]].filter(Boolean).join(" ") : "";
 const ST = Object.fromEntries(STATIONS.map(s => [s.id, s]));
 const mark = n => (n.match(/[A-Za-z0-9ก-ฮ]/g) || ["?"]).slice(0, 2).join("").toUpperCase();
 const provinceOf = q => PROVINCES.find(p => { const t = q.trim().toLowerCase(); return t.length > 1 && (p[0].includes(t) || p[1].toLowerCase().startsWith(t)) || (/^(กทม\.?|กรุงเทพฯ?)$/.test(t) && p[1] === "Bangkok"); });
@@ -17,7 +18,7 @@ const chip = s => `<span class="mark" style="--c:${OP[s.op]?.color || "#5c6b64"}
 
 function filtered() {
   const q = $("#q").value, p = provinceOf(q);
-  return EV.filterStations(STATIONS, { q: p ? p[0] : q, op: $("#f-op").value, socket: $("#f-socket").value, minKw: +$("#f-kw").value, unknown }, opName);
+  return EV.filterStations(STATIONS, { q: p ? p[0] : q, op: $("#f-op").value, socket: $("#f-socket").value, minKw: +$("#f-kw").value, unknown }, opSearch);
 }
 function drawPins(list) {
   if (!map) return;
@@ -36,12 +37,20 @@ function showList() {
   const none = !rows.length;
   $("#view").innerHTML = `<h2>${none ? "ไม่พบสถานีที่ตรง" : `พบ ${list.length} สถานี`}</h2>
   <p class="sub">${none ? "ลองลดตัวกรอง หรือค้นด้วยชื่อจังหวัด" : `ระยะทางตรงจาก${me ? "ตำแหน่งของคุณ" : "กลางแผนที่"}`}</p>
+  ${coverage()}
   ${unknownCount ? `<div class="note">อีก ${unknownCount} สถานีไม่ระบุหัวชาร์จหรือกำลังไฟ จึงอาจตรงหรือไม่ตรงก็ได้<br><button class="link" id="unk" type="button">${unknown ? "ซ่อนสถานีเหล่านี้" : "แสดงสถานีเหล่านี้ด้วย"}</button></div>` : ""}
   <ul class="rows">${rows.map(r => `<li><a class="row" href="#s/${r.s.id}">${chip(r.s)}<span><b>${esc(title(r.s))}</b>
     <span class="sub">${esc([place(r.s), r.s.sockets?.join(", "), r.s.kw && r.s.kw + " kW"].filter(Boolean).join(" · ") || "ยังไม่มีรายละเอียด")}</span>
     ${r.hasApp ? '<span class="tag"> มีแอปแล้ว</span>' : ""}${r.fits === true ? '<span class="tag"> ใช้กับรถได้</span>' : r.fits === false ? '<span class="tag no"> หัวไม่ตรงกับรถ</span>' : ""}</span><span class="km">${km(r.km)}</span></a></li>`).join("")}</ul>
   ${list.length > 40 ? `<p class="sub">แสดง 40 แห่งแรก เลื่อนแผนที่เพื่อดูบริเวณอื่น</p>` : ""}`;
   if ($("#unk")) $("#unk").onclick = () => { unknown = !unknown; refresh(); };
+}
+// บอกตรง ๆ ว่าแผนที่มีสาขาของค่ายนี้เท่าไร และให้ไปดูครบในแอปของค่าย
+function coverage() {
+  const id = EV.focusOperator && EV.focusOperator({ op: $("#f-op").value, q: $("#q").value }, OPERATORS, ALIAS), o = OP[id];
+  if (!o) return "";
+  const n = STATIONS.filter(s => s.op === id).length, net = NET[id];
+  return `<div class="note">แผนที่มี ${esc(o.name)} ${n} แห่ง จากข้อมูลเปิด (OpenStreetMap, Open Charge Map)${net ? ` แต่ค่ายประกาศว่ามี${esc(net.n)} (<a href="${net.src}" ${ext}>ข่าว ${esc(net.asof)}</a>)` : " อาจยังไม่ครบทุกสาขา"} ดูครบทุกสาขาได้ในแอปของค่าย<br>${appButtons(o)}</div>`;
 }
 function refresh() {
   for (const e of document.querySelectorAll("#filters select")) e.classList.toggle("on", !!e.value);
@@ -80,7 +89,7 @@ function showApps() {
   const have = car.apps.length;
   $("#view").innerHTML = `<h1>แอปทุกค่าย</h1><p class="sub">รวม ${OPERATORS.length} ค่าย แตะชื่อเพื่อไปหน้าแอป${have ? ` · คุณมีแล้ว ${have} แอป` : ""}</p>
   <label class="field"><span>ค้นชื่อค่าย</span><input id="aq" type="search" autocomplete="off"></label><ul class="rows" id="alist"></ul>`;
-  const draw = () => { const q = $("#aq").value.trim().toLowerCase(), l = OPERATORS.filter(o => o.name.toLowerCase().includes(q)).sort((a, b) => car.apps.includes(b.id) - car.apps.includes(a.id));
+  const draw = () => { const q = $("#aq").value.trim().toLowerCase(), l = OPERATORS.filter(o => opSearch(o.id).toLowerCase().includes(q)).sort((a, b) => car.apps.includes(b.id) - car.apps.includes(a.id));
     $("#alist").innerHTML = l.map(o => `<li><a class="row" href="${android ? droidUrl(o) : iosUrl(o)}" ${ext}><span class="mark" style="--c:${o.color}" aria-hidden="true">${mark(o.name)}</span><span><b>${esc(o.name)}</b><span class="sub">${android || !o.ios ? "ค้นชื่อในสโตร์" : "หน้าแอปใน App Store"}</span>${car.apps.includes(o.id) ? '<span class="tag"> มีแอปแล้ว</span>' : ""}</span></a></li>`).join("") || '<li class="note">ไม่พบค่ายนี้</li>'; };
   $("#aq").oninput = draw; draw();
 }

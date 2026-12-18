@@ -43,5 +43,13 @@ window.EV = (() => {
     stop: (x, now) => ({ ...x, stoppedAt: x.stoppedAt ?? now })
   };
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  return { distanceKm, filterStations, rankStations, demo, esc };
+  // ค่ายที่ผู้ใช้กำลังดู: จากตัวกรองค่าย หรือคำค้นที่ตรงชื่อ/ชื่อเรียกของค่ายเดียว
+  function focusOperator(f, operators, alias = {}) {
+    if (f.op) return f.op;
+    const q = (f.q || "").trim().toLowerCase();
+    if (q.length < 2) return null;
+    const hit = operators.filter(o => (o.name + " " + (alias[o.id] || "")).toLowerCase().includes(q));
+    return hit.length === 1 ? hit[0].id : null;
+  }
+  return { distanceKm, filterStations, rankStations, focusOperator, demo, esc };
 })();

@@ -13,3 +13,7 @@ window.OPERATORS = [
 ["atcharz","ATCharZ",null,"#0b3566"],["moonlight","Moonlight EV",null,"#2b2f8f"],["nexmoev","NexMoev",6737757574,"#0a44b0"],["galvanic","Galvanic",1639079783,"#43761a"],
 ["mg","MG",1614430167,"#b3121c"],["tesla","Tesla",582007913,"#c01230"],["planet","Planet Charge",6505101358,"#1a1a3a"]
 ].map(([id,name,ios,color]) => ({id,name,ios,color,connect:"handoff"}));
+// ชื่อที่คนเรียกกันซึ่งไม่อยู่ในชื่อแอป ใช้ตอนค้นหาเท่านั้น
+window.OP_ALIAS = {pluz:"PTT ปตท พีทีที OR โออาร์", volta:"PEA การไฟฟ้าส่วนภูมิภาค กฟภ", mea:"MEA การไฟฟ้านครหลวง กฟน", elexa:"EGAT กฟผ", ea:"EA Energy Absolute", tesla:"เทสลา"};
+// จำนวนสาขาที่ค่ายประกาศ (มีแหล่งอ้างอิง) เพื่อบอกว่าแผนที่ยังไม่ครบ
+window.OP_NETWORK = {pluz:{n:"กว่า 1,350 แห่ง", asof:"เม.ย. 2026", src:"https://www.thairath.co.th/news/auto/evcar/2937039"}};
